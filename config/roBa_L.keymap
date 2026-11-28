@@ -32,7 +32,7 @@
 #define MOUSE 4
 #define SCROLL 5
 #define NUM 6
-#define GAMING 7
+#define GAMING_LAYER 7
 
 // スクロール速度を設定
 // #define ZMK_MOUSE_DEFAULT_SCRL_VAL 50
@@ -420,7 +420,7 @@
             label = "TD_GAMING_EXIT";
             #binding-cells = <0>;
             tapping-term-ms = <250>;
-            bindings = <&none>, <&tog GAMING>;
+            bindings = <&none>, <&tog GAMING_LAYER>;
         };
     };
 
@@ -481,7 +481,7 @@
         SONOTA {
             bindings = <
 &trans  &trans  &trans  &trans  &tana12                           &bt BT_SEL 0  &bt BT_SEL 1  &nttcomcojp  &bt BT_SEL 3   &bt BT_SEL 4
-&trans  &trans  &trans  &trans  &tog GAMING  &trans  &tog_ls      &trans        &trans        &trans       &employee_num  &bt BT_CLR
+&trans  &trans  &trans  &trans  &tog GAMING_LAYER  &trans  &tog_ls      &trans        &trans        &trans       &employee_num  &bt BT_CLR
 &trans  &trans  &trans  &trans  &trans       &trans  &bootloader  &trans        &trans        &trans       &trans         &trans
 &trans  &trans  &trans  &trans  &Tnbt        &trans  &trans       &trans                                                  &none
             >;
