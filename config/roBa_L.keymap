@@ -32,6 +32,7 @@
 #define MOUSE 4
 #define SCROLL 5
 #define NUM 6
+#define GAMING_LAYER 7
 
 // スクロール速度を設定
 // #define ZMK_MOUSE_DEFAULT_SCRL_VAL 50
@@ -50,81 +51,97 @@
         tab {
             bindings = <&kp LS(TAB)>;
             key-positions = <1 2>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         double_quotation {
             bindings = <&kp SQT>;
             key-positions = <33 32>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         eq {
             bindings = <&kp EQUAL>;
             key-positions = <8 9>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         colon {
             bindings = <&kp SEMICOLON>;
             key-positions = <20 21>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         middle_ckick {
             bindings = <&mkp MB3>;
             key-positions = <31 32>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         copy {
             bindings = <&kp LC(C)>;
             key-positions = <11 12>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         paste {
             bindings = <&kp LC(V)>;
             key-positions = <20 19>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         esc {
             bindings = <&kp ESC>;
             key-positions = <0 1>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         ctrl_w {
             bindings = <&kp LC(W)>;
             key-positions = <41 19>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         mission_control {
             bindings = <&kp F3>;
             key-positions = <19 40>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         tab2 {
             bindings = <&kp TAB>;
             key-positions = <7 8>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         ctrl+z {
             bindings = <&kp LC(Z)>;
             key-positions = <37 10>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         ctrl-shift {
             bindings = <&kp LS(LCTRL)>;
             key-positions = <41 37>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         mb4 {
             bindings = <&mkp MB4>;
             key-positions = <23 24>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         lang2 {
             bindings = <&kp LANG2>;
             key-positions = <13 12>;
+            layers = <0 1 2 3 4 5 6>;
         };
 
         lang1 {
             bindings = <&kp LANG1>;
             key-positions = <18 19>;
+            layers = <0 1 2 3 4 5 6>;
         };
     };
 
@@ -397,6 +414,14 @@
             tapping-term-ms = <150>;
             flavor = "balanced";
         };
+
+        td_gaming_exit: td_gaming_exit {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TD_GAMING_EXIT";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&tog GAMING_LAYER>;
+        };
     };
 
     keymap {
@@ -456,9 +481,9 @@
         SONOTA {
             bindings = <
 &trans  &trans  &trans  &trans  &tana12                           &bt BT_SEL 0  &bt BT_SEL 1  &nttcomcojp  &bt BT_SEL 3   &bt BT_SEL 4
-&trans  &trans  &trans  &trans  &trans   &trans      &tog_ls      &trans        &trans        &trans       &employee_num  &bt BT_CLR
-&trans  &trans  &trans  &trans  &trans   &trans      &bootloader  &trans        &trans        &trans       &trans         &trans
-&trans  &trans  &trans  &trans  &Tnbt    &trans      &trans       &trans                                                  &none
+&trans  &trans  &trans  &trans  &tog GAMING_LAYER  &trans  &tog_ls      &trans        &trans        &trans       &employee_num  &bt BT_CLR
+&trans  &trans  &trans  &trans  &trans       &trans  &bootloader  &trans        &trans        &trans       &trans         &trans
+&trans  &trans  &trans  &trans  &Tnbt        &trans  &trans       &trans                                                  &none
             >;
         };
 
@@ -469,6 +494,17 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                      &trans
             >;
+        };
+
+        GAMING {
+            bindings = <
+&original_key_press Q    &original_key_press W    &original_key_press E      &original_key_press R       &original_key_press T                                                                              &original_key_press Y  &original_key_press U  &original_key_press I  &original_key_press O  &original_key_press MINUS
+&original_key_press A    &original_key_press S    &original_key_press D      &original_key_press F       &original_key_press G      &original_key_press N1      &original_key_press N3  &original_key_press H  &original_key_press J  &original_key_press K  &original_key_press L  &original_key_press P
+&original_key_press Z    &original_key_press X    &original_key_press C      &original_key_press V       &original_key_press B      &original_key_press N2      &original_key_press N4  &original_key_press N  &original_key_press M  &mkp MB1               &mkp MB2               &mkp MB3
+&original_key_press ESC  &original_key_press TAB  &original_key_press LCTRL  &original_key_press LSHIFT  &original_key_press SPACE  &original_key_press LALT    &mkp MB4                &original_key_press ENTER                                                                   &td_gaming_exit
+            >;
+
+            sensor-bindings = <&rotate_scroll SCRL_DOWN SCRL_UP>;
         };
     };
 };
