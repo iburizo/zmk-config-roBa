@@ -112,6 +112,11 @@
             key-positions = <41 37>;
         };
 
+        alt-shift {
+            bindings = <&kp LS(LALT)>;
+            key-positions = <41 39>;
+        };
+
         mb4 {
             bindings = <&mkp MB4>;
             key-positions = <23 24>;
